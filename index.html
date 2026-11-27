@@ -8,6 +8,8 @@
 <meta name="description" content="ONC Vibes — Independent electronic music without borders. Afro-Tech, Tribal House and global ethnic sounds.">
 <title>ONC Vibes | Music Without Borders</title>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 <style>
 :root{
 --gold:#d4af37;
@@ -31,10 +33,10 @@ header{
 position:sticky;
 top:0;
 z-index:100;
-background:rgba(8,9,13,.92);
+background:rgba(8,9,13,.94);
 backdrop-filter:blur(18px);
 border-bottom:1px solid #d4af3730;
-padding:18px 6%;
+padding:16px 5%;
 display:flex;
 justify-content:space-between;
 align-items:center;
@@ -58,6 +60,23 @@ letter-spacing:2px;
 font-weight:bold;
 }
 nav a:hover{color:var(--gold)}
+.top-socials{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:20px;
+font-size:22px;
+}
+.youtube{--brand:#ff0033}
+.facebook{--brand:#1877f2}
+.tiktok{--brand:#25f4ee}
+.soundcloud{--brand:#ff5500}
+.spotify{--brand:#1ed760}
+.apple{--brand:#fa243c}
+.top-socials a{color:var(--brand)}
+.top-socials a:hover{
+filter:drop-shadow(0 0 8px var(--brand));
+}
 .hero{
 position:relative;
 overflow:hidden;
@@ -68,8 +87,8 @@ justify-content:center;
 text-align:center;
 padding:65px 20px;
 background:
-radial-gradient(ellipse at 50% 35%,#51321655,transparent 55%),
-radial-gradient(ellipse at 90% 80%,#c51f3525,transparent 50%),
+radial-gradient(ellipse at 50% 35%,#51321666,transparent 55%),
+radial-gradient(ellipse at 90% 80%,#c51f3535,transparent 50%),
 #08090d;
 }
 .hero-content{
@@ -103,8 +122,8 @@ letter-spacing:1px;
 }
 .orbit{
 position:relative;
-width:190px;
-height:190px;
+width:210px;
+height:210px;
 margin:0 auto 30px;
 display:grid;
 place-items:center;
@@ -112,20 +131,20 @@ place-items:center;
 .orbit:before{
 content:"";
 position:absolute;
-inset:25px;
+inset:35px;
 border:1px solid var(--gold);
 border-radius:50%;
 box-shadow:0 0 40px #d4af3740;
 }
 .orbit-logo{
-font-size:28px;
+font-size:32px;
 font-weight:900;
 line-height:1;
 color:var(--gold);
 }
 .orbit-logo small{
 display:block;
-font-size:18px;
+font-size:19px;
 font-style:italic;
 color:white;
 margin-top:7px;
@@ -135,18 +154,24 @@ position:absolute;
 left:50%;
 top:50%;
 width:3px;
-height:22px;
+height:24px;
 border-radius:4px;
 background:linear-gradient(var(--amber),var(--red));
-transform-origin:center center;
 animation:beat 1.2s ease-in-out infinite alternate;
 }
 @keyframes beat{
-from{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-83px) scaleY(.45)}
-to{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-83px) scaleY(1.2)}
+from{
+transform:translate(-50%,-50%) rotate(var(--a)) translateY(-85px) scaleY(.45)
+}
+to{
+transform:translate(-50%,-50%) rotate(var(--a)) translateY(-85px) scaleY(1.3)
+}
 }
 .btn{
-display:inline-block;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
 padding:15px 27px;
 margin:10px 4px;
 border-radius:6px;
@@ -179,6 +204,7 @@ section{
 max-width:1280px;
 margin:auto;
 padding:70px 6%;
+scroll-margin-top:130px;
 }
 h2{
 font-size:clamp(28px,5vw,48px);
@@ -216,7 +242,7 @@ transition:.3s;
 .track:hover{
 transform:translateY(-6px);
 border-color:var(--gold);
-box-shadow:0 10px 40px #d4af3718;
+box-shadow:0 10px 40px #d4af3725;
 }
 .artwork{
 aspect-ratio:1/1;
@@ -260,11 +286,12 @@ color:var(--gold);
 .play{
 display:grid;
 place-items:center;
-width:38px;
-height:38px;
-background:var(--gold);
-color:#08090d;
+width:40px;
+height:40px;
+background:#ff0033;
+color:white;
 border-radius:50%;
+font-size:20px;
 }
 .placeholder{
 aspect-ratio:1/1;
@@ -291,24 +318,43 @@ text-align:center;
 background:radial-gradient(ellipse,#38291655,transparent 70%);
 }
 .socials{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:15px;
+max-width:720px;
+margin:35px auto;
+}
+.social-card{
 display:flex;
+flex-direction:column;
+align-items:center;
 justify-content:center;
-flex-wrap:wrap;
 gap:12px;
-margin-top:30px;
-}
-.socials a{
-padding:15px 24px;
-border:1px solid #ffffff25;
-border-radius:8px;
+min-height:130px;
+padding:20px 8px;
+border:1px solid var(--brand);
+border-radius:12px;
 background:#111219;
-font-weight:bold;
+color:var(--brand);
 font-size:14px;
-transition:.2s;
+font-weight:bold;
+transition:.3s;
 }
-.socials a:hover{
-border-color:var(--gold);
-color:var(--gold);
+.social-card i{
+font-size:36px;
+}
+.social-card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 22px var(--brand);
+}
+.coming{
+opacity:.55;
+border-style:dashed;
+}
+.coming small{
+font-size:9px;
+letter-spacing:1px;
+color:var(--muted);
 }
 footer{
 text-align:center;
@@ -322,13 +368,25 @@ color:var(--gold);
 letter-spacing:3px;
 font-size:20px;
 }
+footer .top-socials{
+margin:22px 0;
+}
 @media(max-width:650px){
 header{justify-content:center}
 nav{justify-content:center}
-.featured{grid-template-columns:1fr;gap:0}
+.top-socials{font-size:20px}
+.featured{
+grid-template-columns:1fr;
+gap:0;
+}
 .hero{min-height:75vh}
 section{padding:50px 5%}
 .featured-info{padding:25px}
+.social-card{
+font-size:12px;
+min-height:115px;
+}
+.social-card i{font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{
@@ -343,13 +401,40 @@ scroll-behavior:auto!important;
 <body>
 
 <header>
-<a class="logo" href="#home">ONC <span>VIBES</span></a>
+
+<a class="logo" href="#home">
+ONC <span>VIBES</span>
+</a>
+
 <nav>
 <a href="#home">HOME</a>
 <a href="#music">MUSIC</a>
 <a href="#about">ABOUT</a>
 <a href="#follow">FOLLOW</a>
 </nav>
+
+<div class="top-socials">
+
+<a class="youtube"
+href="https://www.youtube.com/@ONCVibes"
+aria-label="YouTube">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+<a class="facebook"
+href="https://www.facebook.com/oncvibes"
+aria-label="Facebook">
+<i class="fa-brands fa-facebook"></i>
+</a>
+
+<a class="tiktok"
+href="https://www.tiktok.com/@oncvibes"
+aria-label="TikTok">
+<i class="fa-brands fa-tiktok"></i>
+</a>
+
+</div>
+
 </header>
 
 <main>
@@ -358,114 +443,183 @@ scroll-behavior:auto!important;
 <div class="hero-content">
 
 <div class="orbit" id="spectrum" aria-hidden="true">
-<div class="orbit-logo">ONC<small>Vibes</small></div>
+<div class="orbit-logo">
+ONC<small>Vibes</small>
+</div>
 </div>
 
-<div class="eyebrow">Independent Electronic Music</div>
+<div class="eyebrow">
+Independent Electronic Music
+</div>
 
-<h1>Different cultures.<br>
-<span class="gradient">One rhythm.</span></h1>
+<h1>
+Different cultures.<br>
+<span class="gradient">One rhythm.</span>
+</h1>
 
-<p>AFRO-TECH · TRIBAL HOUSE · GLOBAL SOUNDS</p>
+<p>
+AFRO-TECH · TRIBAL HOUSE · GLOBAL SOUNDS
+</p>
 
-<a class="btn primary" href="#music">EXPLORE OUR MUSIC</a>
-<a class="btn secondary" href="https://www.youtube.com/@ONCVibes">YOUTUBE CHANNEL</a>
+<a class="btn primary" href="#music">
+<i class="fa-solid fa-headphones"></i>
+EXPLORE OUR MUSIC
+</a>
+
+<a class="btn secondary"
+href="https://www.youtube.com/@ONCVibes">
+<i class="fa-brands fa-youtube"></i>
+YOUTUBE CHANNEL
+</a>
 
 </div>
 </div>
 
 <div class="ticker">
-GLOBAL ROOTS &nbsp; ✦ &nbsp; ELECTRONIC SOUL &nbsp; ✦ &nbsp; NO BORDERS
+GLOBAL ROOTS &nbsp; ✦ &nbsp;
+ELECTRONIC SOUL &nbsp; ✦ &nbsp;
+NO BORDERS
 </div>
 
 <section>
+
 <div class="eyebrow">Featured Track</div>
-<h2>Feel the <span class="gradient">energy.</span></h2>
+
+<h2>
+Feel the <span class="gradient">energy.</span>
+</h2>
 
 <div class="featured">
 
-<img src="46523327-5099-450F-AA5F-72A947EB4D76.png" alt="Unbreakable Alma de Fogo cover">
+<img
+src="46523327-5099-450F-AA5F-72A947EB4D76.png"
+alt="Unbreakable Alma de Fogo cover">
 
 <div class="featured-info">
+
 <div class="eyebrow">Brazilian Afro-Tech</div>
+
 <h2>UNBREAKABLE</h2>
 <h3>ALMA DE FOGO</h3>
-<p>Brazilian spirit, powerful rhythms and electronic energy. A journey through fire, strength and freedom.</p>
-<a class="btn primary" href="https://www.youtube.com/@ONCVibes">DISCOVER ON YOUTUBE</a>
-</div>
 
+<p>
+Brazilian spirit, powerful rhythms and electronic
+energy. A journey through fire, strength and freedom.
+</p>
+
+<a class="btn primary"
+href="https://www.youtube.com/@ONCVibes">
+<i class="fa-brands fa-youtube"></i>
+DISCOVER ON YOUTUBE
+</a>
+
+</div>
 </div>
 </section>
 
 <section id="music">
-<div class="eyebrow">The ONC Vibes Collection</div>
-<h2>Music without <span class="gradient">borders.</span></h2>
+
+<div class="eyebrow">
+The ONC Vibes Collection
+</div>
+
+<h2>
+Music without <span class="gradient">borders.</span>
+</h2>
 
 <div class="grid">
 
 <article class="track">
 <div class="artwork">
-<img loading="lazy" src="46523327-5099-450F-AA5F-72A947EB4D76.png" alt="Unbreakable cover">
+<img loading="lazy"
+src="46523327-5099-450F-AA5F-72A947EB4D76.png"
+alt="Unbreakable cover">
 </div>
 <div class="info">
 <div class="genre">BRAZILIAN AFRO-TECH</div>
 <h3>UNBREAKABLE</h3>
 <p>Alma de Fogo</p>
-<a class="listen" href="https://www.youtube.com/@ONCVibes">
-<span class="play">▶</span> EXPLORE ON YOUTUBE
+<a class="listen"
+href="https://www.youtube.com/@ONCVibes">
+<span class="play">
+<i class="fa-brands fa-youtube"></i>
+</span>
+EXPLORE ON YOUTUBE
 </a>
 </div>
 </article>
 
 <article class="track">
 <div class="artwork">
-<img loading="lazy" src="5B06EF56-4EC7-4199-A9C6-0A1E503EB489.png" alt="Roman Oriunde-as Fi cover">
+<img loading="lazy"
+src="5B06EF56-4EC7-4199-A9C6-0A1E503EB489.png"
+alt="Roman Oriunde-as Fi cover">
 </div>
 <div class="info">
 <div class="genre">ROMANIAN ETHNIC</div>
 <h3>ROMÂN ORIUNDE-AȘ FI</h3>
 <p>One heart. No matter the distance.</p>
-<a class="listen" href="https://www.youtube.com/@ONCVibes">
-<span class="play">▶</span> EXPLORE ON YOUTUBE
+<a class="listen"
+href="https://www.youtube.com/@ONCVibes">
+<span class="play">
+<i class="fa-brands fa-youtube"></i>
+</span>
+EXPLORE ON YOUTUBE
 </a>
 </div>
 </article>
 
 <article class="track">
 <div class="artwork">
-<img loading="lazy" src="98783A95-A824-4143-B096-B368B5495ABF.png" alt="Different by Design cover">
+<img loading="lazy"
+src="98783A95-A824-4143-B096-B368B5495ABF.png"
+alt="Different by Design cover">
 </div>
 <div class="info">
 <div class="genre">NEURODIVERGENT ANTHEM</div>
 <h3>DIFFERENT BY DESIGN</h3>
 <p>Different minds. Different rhythms. Same world.</p>
-<a class="listen" href="https://www.youtube.com/@ONCVibes">
-<span class="play">▶</span> EXPLORE ON YOUTUBE
+<a class="listen"
+href="https://www.youtube.com/@ONCVibes">
+<span class="play">
+<i class="fa-brands fa-youtube"></i>
+</span>
+EXPLORE ON YOUTUBE
 </a>
 </div>
 </article>
 
 <article class="track">
 <div class="artwork">
-<img loading="lazy" src="8062D8B0-D9A4-40E2-B69E-86F234F4D95E.png" alt="Meraki Dance of Life cover">
+<img loading="lazy"
+src="8062D8B0-D9A4-40E2-B69E-86F234F4D95E.png"
+alt="Meraki Dance of Life cover">
 </div>
 <div class="info">
 <div class="genre">GREEK ETHNIC FUSION</div>
 <h3>MERAKI</h3>
 <p>Dance of Life</p>
-<span class="genre">FROM THE STUDIO</span>
+<span class="genre">
+<i class="fa-solid fa-headphones"></i>
+FROM THE STUDIO
+</span>
 </div>
 </article>
 
 <article class="track">
 <div class="artwork">
-<img loading="lazy" src="A2785293-9169-4D45-ADF8-3BEE3D481040.png" alt="Let It Flow Christmas Special cover">
+<img loading="lazy"
+src="A2785293-9169-4D45-ADF8-3BEE3D481040.png"
+alt="Let It Flow Christmas Special cover">
 </div>
 <div class="info">
 <div class="genre">CHRISTMAS SPECIAL</div>
 <h3>LET IT FLOW</h3>
 <p>Festive energy. Winter magic.</p>
-<span class="genre">FROM THE STUDIO</span>
+<span class="genre">
+<i class="fa-solid fa-headphones"></i>
+FROM THE STUDIO
+</span>
 </div>
 </article>
 
@@ -475,8 +629,12 @@ GLOBAL ROOTS &nbsp; ✦ &nbsp; ELECTRONIC SOUL &nbsp; ✦ &nbsp; NO BORDERS
 <div class="genre">ROMANIAN TRIBAL</div>
 <h3>CARPATHIAN FIRE</h3>
 <p>Ancestral Awakening</p>
-<a class="listen" href="https://www.youtube.com/@ONCVibes">
-<span class="play">▶</span> EXPLORE ON YOUTUBE
+<a class="listen"
+href="https://www.youtube.com/@ONCVibes">
+<span class="play">
+<i class="fa-brands fa-youtube"></i>
+</span>
+EXPLORE ON YOUTUBE
 </a>
 </div>
 </article>
@@ -487,8 +645,12 @@ GLOBAL ROOTS &nbsp; ✦ &nbsp; ELECTRONIC SOUL &nbsp; ✦ &nbsp; NO BORDERS
 <div class="genre">ETHNIC AFRO-TECH</div>
 <h3>SÂNGE DE DAC</h3>
 <p>Ancient heritage. Modern rhythm.</p>
-<a class="listen" href="https://www.youtube.com/@ONCVibes">
-<span class="play">▶</span> EXPLORE ON YOUTUBE
+<a class="listen"
+href="https://www.youtube.com/@ONCVibes">
+<span class="play">
+<i class="fa-brands fa-youtube"></i>
+</span>
+EXPLORE ON YOUTUBE
 </a>
 </div>
 </article>
@@ -499,8 +661,12 @@ GLOBAL ROOTS &nbsp; ✦ &nbsp; ELECTRONIC SOUL &nbsp; ✦ &nbsp; NO BORDERS
 <div class="genre">ITALIAN TRIBAL</div>
 <h3>RINASCERÒ</h3>
 <p>Tradition meets electronic energy.</p>
-<a class="listen" href="https://www.youtube.com/@ONCVibes">
-<span class="play">▶</span> EXPLORE ON YOUTUBE
+<a class="listen"
+href="https://www.youtube.com/@ONCVibes">
+<span class="play">
+<i class="fa-brands fa-youtube"></i>
+</span>
+EXPLORE ON YOUTUBE
 </a>
 </div>
 </article>
@@ -511,8 +677,12 @@ GLOBAL ROOTS &nbsp; ✦ &nbsp; ELECTRONIC SOUL &nbsp; ✦ &nbsp; NO BORDERS
 <div class="genre">AFRO & LATIN FUSION</div>
 <h3>MI VIDA, MY FOREVER</h3>
 <p>Love beyond borders.</p>
-<a class="listen" href="https://www.youtube.com/@ONCVibes">
-<span class="play">▶</span> EXPLORE ON YOUTUBE
+<a class="listen"
+href="https://www.youtube.com/@ONCVibes">
+<span class="play">
+<i class="fa-brands fa-youtube"></i>
+</span>
+EXPLORE ON YOUTUBE
 </a>
 </div>
 </article>
@@ -521,41 +691,125 @@ GLOBAL ROOTS &nbsp; ✦ &nbsp; ELECTRONIC SOUL &nbsp; ✦ &nbsp; NO BORDERS
 </section>
 
 <section id="about" class="about">
+
 <div class="eyebrow">Our Identity</div>
-<h2>More than <span class="gradient">music.</span></h2>
 
-<p>ONC Vibes is an independent electronic music project inspired by cultures, traditions and emotions from across the world.</p>
+<h2>
+More than <span class="gradient">music.</span>
+</h2>
 
-<p>From the Carpathian Mountains to the Mediterranean, from Brazilian rhythms to African-inspired percussion, we blend ancestral sounds with modern electronic energy.</p>
+<p>
+ONC Vibes is an independent electronic music
+project inspired by cultures, traditions and
+emotions from across the world.
+</p>
 
-<p>Afro-Tech. Tribal House. Melodic House. Ethnic Fusion.</p>
+<p>
+From the Carpathian Mountains to the Mediterranean,
+from Brazilian rhythms to African-inspired percussion,
+we blend ancestral sounds with modern electronic energy.
+</p>
 
-<h3 class="gradient">Different cultures. One rhythm. No borders.</h3>
+<p>
+Afro-Tech. Tribal House. Melodic House. Ethnic Fusion.
+</p>
+
+<h3 class="gradient">
+Different cultures. One rhythm. No borders.
+</h3>
+
 </section>
 
 <section id="follow" class="follow">
+
 <div class="eyebrow">Join the movement</div>
-<h2>Stay <span class="gradient">connected.</span></h2>
-<p>Discover new music and follow the ONC Vibes journey.</p>
+
+<h2>
+Stay <span class="gradient">connected.</span>
+</h2>
+
+<p>
+Discover new music and follow the ONC Vibes journey.
+</p>
 
 <div class="socials">
-<a href="https://www.youtube.com/@ONCVibes">▶ YouTube</a>
-<a href="https://www.facebook.com/oncvibes">Facebook</a>
-<a href="https://www.tiktok.com/@oncvibes">♫ TikTok</a>
+
+<a class="social-card youtube"
+href="https://www.youtube.com/@ONCVibes">
+<i class="fa-brands fa-youtube"></i>
+YouTube
+</a>
+
+<a class="social-card facebook"
+href="https://www.facebook.com/oncvibes">
+<i class="fa-brands fa-facebook"></i>
+Facebook
+</a>
+
+<a class="social-card tiktok"
+href="https://www.tiktok.com/@oncvibes">
+<i class="fa-brands fa-tiktok"></i>
+TikTok
+</a>
+
+<div class="social-card soundcloud coming">
+<i class="fa-brands fa-soundcloud"></i>
+SoundCloud
+<small>LINK COMING SOON</small>
 </div>
 
+<div class="social-card spotify coming">
+<i class="fa-brands fa-spotify"></i>
+Spotify
+<small>COMING SOON</small>
+</div>
+
+<div class="social-card apple coming">
+<i class="fa-brands fa-apple"></i>
+Apple Music
+<small>COMING SOON</small>
+</div>
+
+</div>
 </section>
 
 </main>
 
 <footer>
+
 <strong>ONC VIBES</strong>
+
 <p>Where heritage meets electronic music.</p>
+
+<div class="top-socials">
+
+<a class="youtube"
+href="https://www.youtube.com/@ONCVibes"
+aria-label="YouTube">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+<a class="facebook"
+href="https://www.facebook.com/oncvibes"
+aria-label="Facebook">
+<i class="fa-brands fa-facebook"></i>
+</a>
+
+<a class="tiktok"
+href="https://www.tiktok.com/@oncvibes"
+aria-label="TikTok">
+<i class="fa-brands fa-tiktok"></i>
+</a>
+
+</div>
+
 <p>© 2026 ONC Vibes. All rights reserved.</p>
+
 </footer>
 
 <script>
 const spectrum=document.getElementById("spectrum");
+
 for(let i=0;i<60;i++){
 const bar=document.createElement("span");
 bar.className="bar";
