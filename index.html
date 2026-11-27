@@ -99,11 +99,26 @@ nav a.active {
 .apple { color: #fa586a; }
 .soundcloud { color: #ff7700; }
 
+.banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #0b0b0f;
+  border-bottom: 1px solid #d4af37;
+  box-shadow: 0 8px 35px #d4af3725;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero {
   position: relative;
   text-align: center;
   overflow: hidden;
-  padding: 65px 20px 80px;
+  padding: 45px 20px 60px;
   background: radial-gradient(
     ellipse at center,
     #392016 0%,
@@ -114,17 +129,17 @@ nav a.active {
 
 .spectrum {
   position: relative;
-  width: 250px;
-  height: 250px;
-  margin: 0 auto 30px;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 25px;
 }
 
 .spectrum span {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 4px;
-  height: 35px;
+  width: 3px;
+  height: 30px;
   border-radius: 5px;
   background: linear-gradient(
     #ff441c, #ffd76a
@@ -135,18 +150,18 @@ nav a.active {
 
 @keyframes beat {
   from {
-    height: 12px;
+    height: 10px;
     opacity: .5;
   }
   to {
-    height: 42px;
+    height: 38px;
     opacity: 1;
   }
 }
 
 .spectrum-center {
   position: absolute;
-  inset: 52px;
+  inset: 48px;
   border: 1px solid #d4af3750;
   border-radius: 50%;
   display: flex;
@@ -158,15 +173,15 @@ nav a.active {
 }
 
 .spectrum-center strong {
-  font-size: 40px;
+  font-size: 34px;
   letter-spacing: 3px;
   line-height: 1.2;
   color: #f6dc8c;
 }
 
 .spectrum-center small {
-  font-size: 17px;
-  letter-spacing: 6px;
+  font-size: 14px;
+  letter-spacing: 5px;
   color: #d4af37;
 }
 
@@ -178,9 +193,9 @@ nav a.active {
 }
 
 h1 {
-  font-size: clamp(38px, 8vw, 80px);
+  font-size: clamp(34px, 7vw, 65px);
   line-height: 1.15;
-  margin: 24px 0;
+  margin: 20px 0;
 }
 
 .gradient {
@@ -376,12 +391,29 @@ h2 {
   color: #bbb;
 }
 
-.release-icons {
+.release-platforms {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 25px;
+  margin: 25px 0 15px;
+}
+
+.release-platforms div {
+  min-width: 85px;
+}
+
+.release-platforms i {
+  display: block;
   font-size: 32px;
-  margin: 25px 0 10px;
+  margin-bottom: 8px;
+}
+
+.release-platforms small {
+  display: block;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 .flag {
@@ -492,6 +524,14 @@ h2 {
   margin: auto;
 }
 
+.contact-email {
+  display: block;
+  margin-top: 20px;
+  color: #d4af37;
+  text-decoration: none;
+  font-size: 16px;
+}
+
 footer {
   text-align: center;
   border-top: 1px solid #30291e;
@@ -534,7 +574,11 @@ footer h3 {
   }
 
   .hero {
-    padding-top: 45px;
+    padding: 30px 20px 45px;
+  }
+
+  .hero p {
+    font-size: 15px;
   }
 
   .music-grid {
@@ -548,6 +592,22 @@ footer h3 {
 
   nav a {
     font-size: 11px;
+  }
+
+  header {
+    padding: 12px 10px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .socials {
+    margin-top: 12px;
+  }
+
+  .socials a {
+    font-size: 23px;
   }
 
 }
@@ -612,6 +672,19 @@ footer h3 {
 
 </header>
 
+<div class="banner">
+
+  <img
+    src="350C35B5-B625-4DD4-B1D7-B4A8E8A64550.png"
+    alt="ONC Vibes - Electronic World Music. Different cultures. One rhythm."
+    width="2172"
+    height="724"
+    fetchpriority="high">
+
+</div>
+
+<main>
+
 <div class="hero">
 
   <div class="spectrum" id="spectrum" aria-hidden="true">
@@ -628,8 +701,7 @@ footer h3 {
   </div>
 
   <h1>
-    Different cultures.<br>
-    <span class="gradient">One rhythm.</span>
+    Music Beyond <span class="gradient">Borders.</span>
   </h1>
 
   <p>
@@ -667,7 +739,8 @@ footer h3 {
 
     <img
       src="46523327-5099-450F-AA5F-72A947EB4D76.png"
-      alt="Unbreakable Alma de Fogo cover">
+      alt="Unbreakable Alma de Fogo cover"
+      loading="lazy">
 
     <div>
 
@@ -693,7 +766,7 @@ footer h3 {
          rel="noopener noreferrer">
 
         <i class="fa-brands fa-youtube"></i>
-        &nbsp; LISTEN ON YOUTUBE
+        &nbsp; EXPLORE ON YOUTUBE
 
       </a>
 
@@ -903,11 +976,22 @@ footer h3 {
       Subject to distribution approval.
     </p>
 
-    <div class="release-icons">
+    <div class="release-platforms">
 
-      <i class="fa-brands fa-youtube youtube"></i>
-      <i class="fa-brands fa-spotify spotify"></i>
-      <i class="fa-brands fa-apple apple"></i>
+      <div>
+        <i class="fa-brands fa-youtube youtube"></i>
+        <small>OUT NOW</small>
+      </div>
+
+      <div>
+        <i class="fa-brands fa-spotify spotify"></i>
+        <small>COMING SOON</small>
+      </div>
+
+      <div>
+        <i class="fa-brands fa-apple apple"></i>
+        <small>COMING SOON</small>
+      </div>
 
     </div>
 
@@ -927,7 +1011,8 @@ footer h3 {
   <div class="eyebrow">OUR IDENTITY</div>
 
   <h2>
-    Music Without <span class="gradient">Borders.</span>
+    Different Cultures.
+    <span class="gradient">One Rhythm.</span>
   </h2>
 
   <p>
@@ -1065,11 +1150,19 @@ footer h3 {
     with ONC Vibes.
   </p>
 
+  <a class="contact-email"
+     href="mailto:oncvibes@gmail.com">
+
+    <i class="fa-regular fa-envelope"></i>
+    &nbsp; oncvibes@gmail.com
+
+  </a>
+
   <div class="center">
 
     <a class="button" href="contact.html">
 
-      <i class="fa-solid fa-envelope"></i>
+      <i class="fa-solid fa-paper-plane"></i>
       &nbsp; CONTACT US
 
     </a>
@@ -1077,6 +1170,8 @@ footer h3 {
   </div>
 
 </div>
+
+</main>
 
 <footer>
 
@@ -1088,7 +1183,9 @@ footer h3 {
 
     <a class="youtube"
        href="https://www.youtube.com/@ONCVibes"
-       aria-label="YouTube">
+       aria-label="YouTube"
+       target="_blank"
+       rel="noopener noreferrer">
 
       <i class="fa-brands fa-youtube"></i>
 
@@ -1096,7 +1193,9 @@ footer h3 {
 
     <a class="facebook"
        href="https://www.facebook.com/oncvibes"
-       aria-label="Facebook">
+       aria-label="Facebook"
+       target="_blank"
+       rel="noopener noreferrer">
 
       <i class="fa-brands fa-facebook"></i>
 
@@ -1104,7 +1203,9 @@ footer h3 {
 
     <a class="tiktok"
        href="https://www.tiktok.com/@oncvibes"
-       aria-label="TikTok">
+       aria-label="TikTok"
+       target="_blank"
+       rel="noopener noreferrer">
 
       <i class="fa-brands fa-tiktok"></i>
 
@@ -1137,7 +1238,7 @@ for (let i = 0; i < 72; i++) {
   const angle = i * 360 / 72;
 
   bar.style.transform =
-    `translate(-50%, -50%) rotate(${angle}deg) translateY(-98px)`;
+    `translate(-50%, -50%) rotate(${angle}deg) translateY(-85px)`;
 
   bar.style.animationDelay =
     `${Math.random() * 1.5}s`;
