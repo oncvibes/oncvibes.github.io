@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Follow ONC Vibes across music and social media platforms.">
+<meta name="theme-color" content="#0b0b0f">
+<title>Follow | ONC Vibes</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0b0f;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  text-align: center;
+  padding: 28px 15px;
+  border-bottom: 1px solid #40351d;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.gold {
+  color: #d4af37;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav a:hover,
+nav a.active {
+  color: #d4af37;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px 55px;
+  background: radial-gradient(
+    ellipse at center,
+    #302014 0%,
+    #0b0b0f 72%
+  );
+}
+
+.eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 76px);
+  line-height: 1.15;
+  margin: 24px 0;
+}
+
+.gradient {
+  background: linear-gradient(
+    90deg, #f5df85, #d4af37, #ff791f
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #bbb;
+  font-size: 17px;
+}
+
+.spectrum {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 35px;
+}
+
+.spectrum span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(
+    #ff6a00, #ffd76a
+  );
+  transform-origin: center;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  from { height: 12px; opacity: .5; }
+  to { height: 26px; opacity: 1; }
+}
+
+.spectrum i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #d4af37;
+  font-size: 30px;
+}
+
+section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 22px;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(260px, 1fr)
+  );
+  gap: 20px;
+}
+
+.platform {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #131318;
+  border: 1px solid #302d28;
+  border-radius: 18px;
+  padding: 30px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.platform:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand);
+  box-shadow: 0 0 25px
+    color-mix(in srgb, var(--brand) 15%, transparent);
+}
+
+.platform .brand-icon {
+  font-size: 45px;
+  color: var(--brand);
+  margin-bottom: 18px;
+}
+
+.platform h3 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.handle {
+  color: var(--brand);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.platform p {
+  color: #aaa;
+  font-size: 15px;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.platform .button {
+  display: block;
+  padding: 12px 18px;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  color: var(--brand);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  transition: .3s;
+}
+
+.platform .button:hover {
+  background: var(--brand);
+  color: #080808;
+}
+
+.youtube {
+  --brand: #ff0033;
+}
+
+.facebook {
+  --brand: #1877f2;
+}
+
+.tiktok {
+  --brand: #25f4ee;
+}
+
+.soundcloud {
+  --brand: #ff7700;
+}
+
+.spotify {
+  --brand: #1ed760;
+}
+
+.apple {
+  --brand: #fa586a;
+}
+
+.pinterest {
+  --brand: #e60023;
+}
+
+.snapchat {
+  --brand: #fffc00;
+}
+
+.status {
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #393939;
+  color: #999;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.community {
+  text-align: center;
+  padding: 70px 25px;
+  margin-top: 25px;
+  background: radial-gradient(
+    ellipse, #302014, #0b0b0f 75%
+  );
+}
+
+.community h2 {
+  font-size: clamp(30px, 6vw, 48px);
+}
+
+.community p {
+  max-width: 600px;
+  margin: auto;
+  color: #bbb;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 30px;
+  border-radius: 8px;
+  background: linear-gradient(
+    110deg, #d4af37, #ff8528
+  );
+  color: #080808;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid #30291e;
+  padding: 40px 20px;
+  color: #999;
+  font-size: 13px;
+}
+
+footer h3 {
+  color: #d4af37;
+  letter-spacing: 4px;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 25px 0;
+}
+
+.footer-socials a {
+  font-size: 28px;
+  text-decoration: none;
+  color: var(--brand);
+  transition: .3s;
+}
+
+.footer-socials a:hover {
+  transform: scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+    ONC <span class="gold">VIBES</span>
+  </div>
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="index.html#music">MUSIC</a>
+    <a href="about.html">ABOUT</a>
+    <a href="follow.html" class="active">FOLLOW</a>
+  </nav>
+
+</header>
+
+<div class="hero">
+
+  <div class="spectrum" id="spectrum" aria-hidden="true">
+    <i class="fa-solid fa-headphones"></i>
+  </div>
+
+  <div class="eyebrow">
+    CONNECT WITH THE SOUND
+  </div>
+
+  <h1>
+    Follow the<br>
+    <span class="gradient">Rhythm.</span>
+  </h1>
+
+  <p>
+    Join the ONC Vibes community.
+    Discover new music, exclusive previews,
+    upcoming releases and rhythms from
+    around the world.
+  </p>
+
+</div>
+
+<section>
+
+  <div class="eyebrow">SOCIAL MEDIA</div>
+
+  <h2>Stay <span class="gradient">Connected.</span></h2>
+
+  <div class="platforms">
+
+    <div class="platform youtube">
+
+      <i class="brand-icon fa-brands fa-youtube"></i>
+
+      <h3>YouTube</h3>
+
+      <div class="handle">@ONCVibes</div>
+
+      <p>
+        Full tracks, cinematic music visualizers,
+        official releases and exclusive Shorts.
+      </p>
+
+      <a class="button"
+         href="https://www.youtube.com/@ONCVibes"
+         target="_blank"
+         rel="noopener noreferrer">
+        SUBSCRIBE &nbsp;
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+
+    </div>
+
+    <div class="platform facebook">
+
+      <i class="brand-icon fa-brands fa-facebook"></i>
+
+      <h3>Facebook</h3>
+
+      <div class="handle">@oncvibes</div>
+
+      <p>
+        Latest news, music announcements,
+        reels and updates from ONC Vibes.
+      </p>
+
+      <a class="button"
+         href="https://www.facebook.com/oncvibes"
+         target="_blank"
+         rel="noopener noreferrer">
+        FOLLOW US &nbsp;
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+
+    </div>
+
+    <div class="platform tiktok">
+
+      <i class="brand-icon fa-brands fa-tiktok"></i>
+
+      <h3>TikTok</h3>
+
+      <div class="handle">@oncvibes</div>
+
+      <p>
+        Powerful drops, exclusive teasers,
+        short music videos and global vibes.
+      </p>
+
+      <a class="button"
+         href="https://www.tiktok.com/@oncvibes"
+         target="_blank"
+         rel="noopener noreferrer">
+        FOLLOW US &nbsp;
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+
+    </div>
+
+    <div class="platform pinterest">
+
+      <i class="brand-icon fa-brands fa-pinterest"></i>
+
+      <h3>Pinterest</h3>
+
+      <div class="handle">ONC Vibes</div>
+
+      <p>
+        Music artwork, cinematic covers
+        and visual inspiration.
+      </p>
+
+      <span class="status">PROFILE LINK COMING SOON</span>
+
+    </div>
+
+    <div class="platform snapchat">
+
+      <i class="brand-icon fa-brands fa-snapchat"></i>
+
+      <h3>Snapchat</h3>
+
+      <div class="handle">ONC Vibes</div>
+
+      <p>
+        Music stories, short previews
+        and creative moments.
+      </p>
+
+      <span class="status">PROFILE LINK COMING SOON</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="eyebrow">MUSIC PLATFORMS</div>
+
+  <h2>Listen <span class="gradient">Everywhere.</span></h2>
+
+  <div class="platforms">
+
+    <div class="platform soundcloud">
+
+      <i class="brand-icon fa-brands fa-soundcloud"></i>
+
+      <h3>SoundCloud</h3>
+
+      <div class="handle">ONC Vibes</div>
+
+      <p>
+        Explore independent electronic music,
+        ethnic fusion and underground rhythms.
+      </p>
+
+      <span class="status">PROFILE LINK COMING SOON</span>
+
+    </div>
+
+    <div class="platform spotify">
+
+      <i class="brand-icon fa-brands fa-spotify"></i>
+
+      <h3>Spotify</h3>
+
+      <div class="handle">ONC Vibes</div>
+
+      <p>
+        Official releases, global rhythms
+        and your next favourite electronic tracks.
+      </p>
+
+      <span class="status">COMING SOON</span>
+
+    </div>
+
+    <div class="platform apple">
+
+      <i class="brand-icon fa-brands fa-apple"></i>
+
+      <h3>Apple Music</h3>
+
+      <div class="handle">ONC Vibes</div>
+
+      <p>
+        Experience the sound of ONC Vibes
+        on Apple Music.
+      </p>
+
+      <span class="status">COMING SOON</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<div class="community">
+
+  <div class="eyebrow">
+    BE PART OF THE JOURNEY
+  </div>
+
+  <h2>
+    Different cultures.<br>
+    <span class="gradient">One rhythm.</span>
+  </h2>
+
+  <p>
+    Every follow, every share and every listen
+    helps independent music reach new ears
+    around the world.
+    Thank you for being part of our journey.
+  </p>
+
+  <a class="cta"
+     href="https://www.youtube.com/@ONCVibes"
+     target="_blank"
+     rel="noopener noreferrer">
+    <i class="fa-solid fa-play"></i>
+    &nbsp; DISCOVER OUR MUSIC
+  </a>
+
+</div>
+
+<footer>
+
+  <h3>ONC VIBES</h3>
+
+  <p>Independent. International. Inspired.</p>
+
+  <div class="footer-socials">
+
+    <a class="youtube"
+       href="https://www.youtube.com/@ONCVibes"
+       aria-label="YouTube">
+      <i class="fa-brands fa-youtube"></i>
+    </a>
+
+    <a class="facebook"
+       href="https://www.facebook.com/oncvibes"
+       aria-label="Facebook">
+      <i class="fa-brands fa-facebook"></i>
+    </a>
+
+    <a class="tiktok"
+       href="https://www.tiktok.com/@oncvibes"
+       aria-label="TikTok">
+      <i class="fa-brands fa-tiktok"></i>
+    </a>
+
+  </div>
+
+  <p>© 2026 ONC Vibes. All rights reserved.</p>
+
+</footer>
+
+<script>
+const spectrum = document.getElementById("spectrum");
+
+for (let i = 0; i < 48; i++) {
+  const bar = document.createElement("span");
+  const angle = i * 360 / 48;
+
+  bar.style.transform =
+    `translate(-50%, -50%) rotate(${angle}deg) translateY(-58px)`;
+
+  bar.style.animationDelay =
+    `${Math.random() * 1.2}s`;
+
+  bar.style.animationDuration =
+    `${0.5 + Math.random() * 0.9}s`;
+
+  spectrum.appendChild(bar);
+}
+</script>
+
+</body>
+</html>
