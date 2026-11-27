@@ -1252,5 +1252,215 @@ for (let i = 0; i < 72; i++) {
 
 </script>
 
+<style>
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 650px) {
+
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  header {
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  header .logo {
+    font-size: 23px;
+    letter-spacing: 3px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #17171c;
+    color: #d4af37;
+    border: 1px solid #655027;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  header nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 12px;
+  }
+
+  header nav.open {
+    display: flex;
+  }
+
+  header nav a {
+    padding: 13px;
+    font-size: 13px;
+    text-align: left;
+    border-bottom: 1px solid #30291e;
+  }
+
+  header .socials {
+    display: none;
+    width: 100%;
+    margin: 18px 0 8px;
+  }
+
+  header .socials.open {
+    display: flex;
+  }
+
+  .banner {
+    border-bottom: 1px solid #d4af37;
+  }
+
+  .banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero {
+    padding: 20px 18px 30px;
+  }
+
+  .spectrum {
+    transform: scale(0.7);
+    margin: -28px auto -22px;
+  }
+
+  .hero .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    margin: 14px 0;
+  }
+
+  .hero p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .hero-buttons {
+    margin-top: 15px;
+  }
+
+  .hero-buttons .button {
+    font-size: 11px;
+    padding: 12px 15px;
+    margin: 5px 3px;
+  }
+
+  section {
+    padding: 32px 16px;
+  }
+
+}
+
+</style>
+
+<script>
+
+const mobileHeader =
+  document.querySelector("header");
+
+const mobileNav =
+  mobileHeader.querySelector("nav");
+
+const mobileSocials =
+  mobileHeader.querySelector(".socials");
+
+const menuToggle =
+  document.createElement("button");
+
+menuToggle.className = "menu-toggle";
+menuToggle.type = "button";
+menuToggle.setAttribute("aria-label", "Open menu");
+menuToggle.setAttribute("aria-expanded", "false");
+
+menuToggle.innerHTML =
+  '<i class="fa-solid fa-bars"></i>';
+
+mobileHeader.insertBefore(
+  menuToggle,
+  mobileNav
+);
+
+function closeMobileMenu() {
+
+  mobileNav.classList.remove("open");
+  mobileSocials.classList.remove("open");
+
+  menuToggle.setAttribute(
+    "aria-expanded", "false"
+  );
+
+  menuToggle.setAttribute(
+    "aria-label", "Open menu"
+  );
+
+  menuToggle.innerHTML =
+    '<i class="fa-solid fa-bars"></i>';
+
+}
+
+menuToggle.addEventListener("click", function() {
+
+  const isOpen =
+    mobileNav.classList.toggle("open");
+
+  mobileSocials.classList.toggle(
+    "open", isOpen
+  );
+
+  menuToggle.setAttribute(
+    "aria-expanded", String(isOpen)
+  );
+
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close menu" : "Open menu"
+  );
+
+  menuToggle.innerHTML = isOpen
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+mobileNav.querySelectorAll("a").forEach(
+  function(link) {
+
+    link.addEventListener(
+      "click", closeMobileMenu
+    );
+
+  }
+);
+
+document.addEventListener("keydown", function(e) {
+
+  if (e.key === "Escape") {
+    closeMobileMenu();
+  }
+
+});
+
+</script>
+
 </body>
 </html>
